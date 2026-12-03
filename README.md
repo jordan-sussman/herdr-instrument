@@ -1,8 +1,6 @@
 # Herdr TE
 
-A Teenage Engineering inspired layout for [Herdr](https://herdr.dev). It looks like a small piece of hardware: a warm grey case, one orange accent and a dot-matrix wordmark, in light or dark.
-
-Agents show a turning tape reel while they work and a steady lamp when they're done or need you. A speaker vent in the sidebar glows green when an agent finishes and red when one needs you, with a short sound to match.
+A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop app. It's calm, hardware-like and easy to read at a glance, in light or dark. Tape reels turn while your agents work, status lights show where each one stands, and a speaker vent glows and chimes when one finishes or needs you. Files, search, Git and an editor are all built in.
 
 ![Herdr TE](preview.png)
 
