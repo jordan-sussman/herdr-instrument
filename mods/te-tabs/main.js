@@ -147,7 +147,6 @@ export default class Tabs extends View {
     const leftMargin = findNode(root, "sheet-left-margin");
     if (leftMargin && Boolean(leftMargin.hidden) === Boolean(sidebar?.hidden))
       run(sidebar?.hidden ? "layout.show" : "layout.hide", { id: "sheet-left-margin" });
-    // With no space open, show the rounded empty sheet (te-empty) in place of the tab block.
     const stack = findNode(root, "main-stack"), sheetChild = space ? "main" : "empty";
     if (stack && stack.active !== sheetChild) run("layout.select", { stack: "main-stack", child: sheetChild });
     // Old saved rails and a dragged-narrow sidebar can be smaller than the window buttons.
@@ -172,10 +171,8 @@ export default class Tabs extends View {
     const tabRoom = rowWidth - left - right - restore - captionWidth - 28;
     // Keep room for the active tab before giving any of it to the panels.
     const panelWidths = 8 + (enabled.includes("files") ? 52 : 0) + (enabled.includes("search") ? 68 : 0) + (enabled.includes("changes") ? 44 : 0);
-    const iconWidths = panelWidths;
     const panelLabels = tabRoom >= 110 + panelWidths;
-    const panelIcons = panelLabels || tabRoom >= 110 + iconWidths;
-    const tabWidth = tabRoom - (panelLabels ? panelWidths : panelIcons ? iconWidths : 0);
+    const tabWidth = tabRoom - (panelLabels ? panelWidths : 0);
     const narrowTab = tabWidth < 145;
 
     const stop = (_e, cx) => cx.stop_propagation();
@@ -188,7 +185,6 @@ export default class Tabs extends View {
       const ink = c.active ? t.accent_foreground : t.foreground;
       const squeeze = c.active && narrowTab;
       const lit = c.status === "working" || c.status === "blocked" || c.status === "done";
-      // Same marks as the sidebar: a turning reel while working, otherwise a lamp (ink on the active pill).
       const dot = c.status === "working"
         ? svg("mods/te-side/reel.svg").size(12).flex_none().text_color(c.active ? t.accent_foreground : t.working).spin(1400)
         : div().size(8).flex_none().rounded_full()
@@ -256,7 +252,7 @@ export default class Tabs extends View {
           .when(shown.length === 0 && lightsPadding === 0, el => el.ml(-9))))
       .child(div().flex_1())
       .child(h_flex().h_full().self_end().flex_none().items_center()
-        .when(panelIcons, el => el.child(h_flex().h(28).p(2).gap(2).flex_none().items_center().rounded_full().border(1).border_color(t.border).bg(t.surface)
+        .when(panelLabels, el => el.child(h_flex().h(28).p(2).gap(2).flex_none().items_center().rounded_full().border(1).border_color(t.border).bg(t.surface)
           .when(enabled.includes("files"), el => el.child(panelButton("files", "Files")))
           .when(enabled.includes("search"), el => el.child(panelButton("search", "Search")))
           .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Git")))))

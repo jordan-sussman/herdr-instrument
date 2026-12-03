@@ -17,7 +17,9 @@ function openInEditor(file, line, on) {
     return;
   }
   const fresh = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  setShared("te-editor.tabs", { ...editors, [tab]: fresh });
+  const live = new Set(spaces().flatMap(s => s.tabs.map(t => t.id)));
+  const kept = Object.fromEntries(Object.entries(editors).filter(([t]) => live.has(t)));
+  setShared("te-editor.tabs", { ...kept, [tab]: fresh });
   run("pane.split", { direction: "right", mod: "te-editor", props: { id: fresh, file, line, on } });
 }
 

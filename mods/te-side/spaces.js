@@ -494,7 +494,6 @@ export class SpaceList {
   // branch goes when the name already says it (a worktree is named after its branch),
   // and master/main go: nearly every space is on one. When the row is full, it
   // and the name both start from their text's width and give way in proportion.
-  // A key like an EP-133 pad: the space's select shortcut, with a thick bottom edge.
   keycap(w, t) {
     const n = spaces().findIndex(s => s.id === w.id) + 1;
     const k = keys().find(k => k.section === "global" && k.action === `space.select:${n}`);
@@ -595,7 +594,6 @@ export class SpaceList {
     const emoji = EMOJI.exec(w.name)?.[0];
     return railCell(h_flex()
       .id(`space-${w.id}`)
-      .relative()
       .w(RAIL_ROW)
       .h(28)
       .px(8)
