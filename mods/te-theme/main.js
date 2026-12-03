@@ -1,7 +1,7 @@
 // Appearance and terminal colors for the TE layout, in one popup.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { appHome, layout, notify, readTextFile, run, shared, theme, writeTextFile } from "herdr";
+import { appHome, layout, notify, readTextFile, shared, theme, writeTextFile } from "herdr";
 
 // The TE layout names its own light theme: te-light-ink has dark terminals, te-light light ones.
 const TERMINALS = { dark: "te-light-ink", match: "te-light" };
@@ -21,9 +21,13 @@ async function setAppearance(value) {
   await writeTextFile(path, JSON.stringify(s, null, 2) + "\n", text);
 }
 
-function setTerminals(value) {
-  const root = layout();
-  run("layout.set", { layout: { ...root, theme: { light: TERMINALS[value], dark: "te-dark" } } });
+// Edit only `theme` in the file: layout.set would also save the current clicks into it.
+async function setTerminals(value) {
+  const path = `${appHome()}/layouts/te.json`;
+  const text = await readTextFile(path);
+  const l = JSON.parse(text);
+  l.theme = { light: TERMINALS[value], dark: "te-dark" };
+  await writeTextFile(path, JSON.stringify(l, null, 2) + "\n", text);
 }
 
 export default class Theme extends View {
@@ -63,7 +67,8 @@ export default class Theme extends View {
         }))))
       .child(onTe
         ? this.row(t, "TERMINALS IN LIGHT MODE", this.segment(t, "terminals",
-            [["dark", "Dark"], ["match", "Match theme"]], terminals, value => setTerminals(value)))
+            [["dark", "Dark"], ["match", "Match theme"]], terminals,
+            value => setTerminals(value).catch(e => notify({ title: "Couldn't change the terminal colors", body: String(e?.message ?? e), level: "error" }))))
         : div().text_size(12).text_color(t.dim).child("Terminal colors are set by the Herdr TE layout."));
   }
 }

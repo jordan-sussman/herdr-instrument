@@ -7,7 +7,6 @@ import { SidebarMenu, formatShortcut, icon } from "./menus.js";
 import { SpaceList } from "./spaces.js";
 import { SIDEBAR, DEFAULT_SIDEBAR_WIDTH, expanded, findNode, sidebarMode, rememberWidth, toggleSidebar } from "./sidebar.js";
 
-// On macOS with window buttons, the wordmark moves up into the top row beside them.
 const wordmarkOnTop = () => window()?.platform === "macos" && !window()?.fullscreen;
 
 const settingsPath = () => `${appHome()}/settings.json`;
@@ -15,10 +14,6 @@ const settingsPath = () => `${appHome()}/settings.json`;
 const GLOW_PULSES = 3, GLOW_MS = 2700;
 const mix = (from, to, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(from.slice(i, i + 2), 16) * (1 - k)
   + parseInt(to.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
-
-async function readSounds() {
-  return JSON.parse((await readTextFile(settingsPath())) ?? "{}").sounds?.enabled !== false;
-}
 
 async function setSounds(enabled) {
   const path = settingsPath();
@@ -33,7 +28,6 @@ export default class SheetSide extends View {
     const options = props();
     if (options?.menu) { this.menu = new SidebarMenu(options, cx); return; }
     this.part = options?.part ?? "spaces";
-    if (this.part === "foot") cx.spawn(async cx => { this.soundOn = await readSounds(); cx.notify(); });
     const persist = !checking();
     if (this.part === "spaces") {
       this.spaces = new SpaceList(cx, persist);
@@ -59,7 +53,6 @@ export default class SheetSide extends View {
       .when(Boolean(hint) && width >= 210, el => el.child(div().flex_none().text_size(11).child(hint)));
   }
 
-  // The mark shows the most urgent agent state: blocked pulses, working orbits, done turns blue.
   logoMark(t) {
     const states = new Set(agents().map(a => a.status));
     if (states.has("blocked")) return div().size(10).rounded_full().bg(t.accent_foreground)
@@ -99,7 +92,6 @@ export default class SheetSide extends View {
     const dot = () => div().size(4).flex_none().rounded_full().bg(hole);
     // Only whole holes: each takes 4 pt plus a 3 pt gap.
     const cols = Math.max(0, Math.floor(((this.grilleWidth ?? 0) / settings().zoom + 3) / 7));
-    // Centered, so the gap left over after the last whole hole splits evenly between both sides.
     const row = () => h_flex().justify_center().gap(3).children(Array.from({ length: cols }, dot));
     return div().id("logo-grille").flex_1().min_w(0).h_full().overflow_hidden().flex().flex_col().justify_center().gap(3)
       .on_size_change(({ width }, cx) => {
@@ -111,7 +103,6 @@ export default class SheetSide extends View {
   }
 
   logo(t, narrow) {
-    // The rail keeps the mark and a short vent, centered, so it reads as the same device folded.
     if (narrow) return v_flex().flex_none().pt(6).pb(4).gap(8).items_center()
       .child(div().size(28).flex_none().rounded_full().bg(t.accent).flex().items_center().justify_center().child(this.logoMark(t)))
       .child(h_flex().w(46).h(18).child(this.grille(t, 3)));
@@ -138,9 +129,7 @@ export default class SheetSide extends View {
       return hasLights && window()?.titlebar === "none" ? rail : rail.items_center().child(toggle);
     }
 
-    // The window buttons take this row's left side, so the search field sits under them.
     // Centered in the full row, like the tab pills, so the toggle and the pills share one middle line.
-    // HERDR sits centered in the row between the window buttons and the toggle, like a label on a case.
     if (hasLights) return h_flex().relative().size_full().pr(8).items_center().justify_end()
       .child(div().absolute().top(0).bottom(0).left(0).right(0).flex().items_center().justify_center().child(this.wordmark(t, 20)))
       .child(toggle);
@@ -168,23 +157,23 @@ export default class SheetSide extends View {
     const label = machine ?? "This computer";
     const openMachines = () => openOverlay({ mod: "te-side", kind: "popup", width: 220, height: 320,
       props: { menu: "machines" } });
-    const settings = this.button(t, "sheet-settings", "settings", "Settings", () => run("app.settings"))
+    const settingsButton = this.button(t, "sheet-settings", "settings", "Settings", () => run("app.settings"))
       .relative().when(Boolean(updates().app.ready), el => el.child(div().absolute().top(3).right(3).size(5).rounded_full().bg(t.accent)));
     const themeButton = h_flex().id("te-theme").size(26).flex_none().items_center().justify_center().rounded(7)
       .text_color(t.dim).hover(s => s.bg(t.hover).text_color(t.foreground)).cursor_pointer().tooltip("Theme")
       .cursor_pointer().on_click(() => openOverlay({ mod: "te-theme", kind: "popup", width: 280, height: 184 }))
       .child(svg("mods/te-side/contrast.svg").size(15).flex_none());
-    const on = this.soundOn !== false;
+    const on = settings().sounds?.enabled !== false;
     const soundButton = h_flex().id("te-sound").size(26).flex_none().items_center().justify_center().rounded(7)
       .text_color(on ? t.dim : t.muted).hover(s => s.bg(t.hover).text_color(t.foreground)).cursor_pointer()
       .tooltip(on ? "Mute alert sounds" : "Turn alert sounds on").accessibility_label(on ? "Mute alert sounds" : "Turn alert sounds on")
       .on_click((_e, cx) => cx.spawn(async cx => {
-        try { await setSounds(!on); this.soundOn = !on; cx.notify(); }
+        try { await setSounds(!on); cx.notify(); }
         catch (e) { notify({ title: "Couldn't change alert sounds", body: String(e?.message ?? e), level: "error" }); }
       }))
       .child(svg(`mods/te-side/sound-${on ? "on" : "off"}.svg`).size(15).flex_none());
     if (narrow) return h_flex().size_full().items_center().justify_center()
-      .child(soundButton.w(22)).child(themeButton.w(22)).child(settings.w(22));
+      .child(soundButton.w(22)).child(themeButton.w(22)).child(settingsButton.w(22));
 
     // A hairline like the one over Agents: a long list ends here instead of running into the footer.
     return h_flex().size_full().px(8).items_center().justify_between().border_t(1).border_color(t.border)
@@ -192,7 +181,7 @@ export default class SheetSide extends View {
         .text_size(12.5).text_color(t.muted).hover(s => s.bg(t.hover).text_color(t.foreground)).cursor_pointer().on_click(openMachines)
         .child(icon(machine ? "server" : "monitor", 15))
         .child(div().min_w(0).truncate().child(label)).child(icon("chevron-down", 13)))
-      .child(h_flex().gap(2).child(soundButton).child(themeButton).child(settings));
+      .child(h_flex().gap(2).child(soundButton).child(themeButton).child(settingsButton));
   }
 
   revealSpace() {

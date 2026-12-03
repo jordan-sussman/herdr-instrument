@@ -7,6 +7,8 @@ import { notify, props, readTextFile, settings, setShared, shared, theme, writeT
 const LANG = { js: "javascript", mjs: "javascript", cjs: "javascript", jsx: "javascript", ts: "typescript", tsx: "typescript",
   rb: "ruby", ex: "elixir", exs: "elixir", py: "python", rs: "rust", md: "markdown", yml: "yaml", sh: "bash" };
 
+const lineStart = (text, line) => text.split("\n").slice(0, line - 1).reduce((n, l) => n + l.length + 1, 0);
+
 export default class TeEditor extends View {
   init(_props, cx) {
     const p = props() ?? {};
@@ -30,7 +32,7 @@ export default class TeEditor extends View {
         this.saved = text;
         this.state = this.makeState(text);
         if (line) {
-          const start = text.split("\n").slice(0, line - 1).reduce((n, l) => n + l.length + 1, 0);
+          const start = lineStart(text, line);
           this.state.set_selected_range({ start, end: start });
         }
         this.state.focus();
@@ -73,14 +75,13 @@ export default class TeEditor extends View {
 
   revert(cx) { this.load(this.file, null, this.on, cx); cx.notify(); }
 
-  // Another mod asked this editor to show a file.
   takeRequest(cx) {
     const request = shared(`te-editor.open:${props()?.id}`);
     if (!request || request.n <= this.handled) return;
     this.handled = request.n;
     if (request.file === this.file) {
       if (request.line && this.state) {
-        const start = this.state.value().split("\n").slice(0, request.line - 1).reduce((n, l) => n + l.length + 1, 0);
+        const start = lineStart(this.state.value(), request.line);
         this.state.set_selected_range({ start, end: start });
         this.state.focus();
       }

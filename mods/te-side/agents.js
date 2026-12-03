@@ -57,8 +57,6 @@ function appIcon(program, size, t) {
     : image(program.icon).size(size).flex_none();
 }
 
-// TE-style status: a turning reel while working (like the TP-7's tape reel and the HERDR mark),
-// otherwise a steady lamp: orange needs you, blue done, unlit idle.
 // Rail rows: wide enough for a mark on the left and a status mark on the right with row padding.
 export const RAIL_ROW = 52;
 
