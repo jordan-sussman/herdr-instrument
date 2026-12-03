@@ -1,0 +1,6 @@
+{
+  "layout:te": {
+    "cmd-/": "mod.open:te-help",
+    "cmd-shift-/": "mod.open:te-help"
+  }
+}
