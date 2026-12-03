@@ -6,7 +6,7 @@ A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop
 
 ## Install
 
-The easy way: ask your agent to add `herdr.dev/layouts/jordan-sussman/herdr-te`.
+The easy way: ask your agent to add `herdr.dev/layouts/jordan-sussman/herdr-instrument`.
 
 By hand:
 
