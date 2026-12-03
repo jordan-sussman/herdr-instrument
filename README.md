@@ -1,8 +1,8 @@
-# Herdr TE
+# Instrument
 
 A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop app. It's calm, hardware-like and easy to read at a glance, in light or dark. Tape reels turn while your agents work, status lights show where each one stands, and a speaker vent glows and chimes when one finishes or needs you. Files, search, Git and an editor are all built in.
 
-![Herdr TE](preview.png)
+![Instrument](preview.png)
 
 ## Install
 
@@ -18,7 +18,7 @@ By hand:
 
 To build it from scratch, give your agent [RECIPE.md](RECIPE.md).
 
-Herdr TE is a fan project. It is not affiliated with or endorsed by Teenage Engineering.
+Instrument is a fan project. It is not affiliated with or endorsed by Teenage Engineering.
 
 ## License
 

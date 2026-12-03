@@ -69,6 +69,6 @@ export default class Theme extends View {
         ? this.row(t, "TERMINALS IN LIGHT MODE", this.segment(t, "terminals",
             [["dark", "Dark"], ["match", "Match theme"]], terminals,
             value => setTerminals(value).catch(e => notify({ title: "Couldn't change the terminal colors", body: String(e?.message ?? e), level: "error" }))))
-        : div().text_size(12).text_color(t.dim).child("Terminal colors are set by the Herdr TE layout."));
+        : div().text_size(12).text_color(t.dim).child("Terminal colors are set by the Instrument layout."));
   }
 }

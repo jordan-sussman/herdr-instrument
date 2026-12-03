@@ -1,8 +1,8 @@
-# Herdr TE
+# Instrument
 
 A light, calm, minimal layout inspired by Teenage Engineering hardware. Warm grey case, one orange accent, IBM Plex type and a dot-matrix HERDR wordmark. The sidebar has a speaker vent that glows green when an agent finishes and red when one needs you. Agents show a turning tape reel while they work and steady lamps for everything else. A dark theme is one click away. Files, search, Git and a code editor are built in, and a chime sounds when an agent finishes or needs you.
 
-![Herdr TE](preview.png)
+![Instrument](preview.png)
 
 ## What you see
 
