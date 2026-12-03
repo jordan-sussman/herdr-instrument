@@ -11,7 +11,7 @@ Left to right: a 268 px sidebar, then the work area (a 46 px tab row over the sh
 **Sidebar** (surface `#eeece7`, rounded 12 px on the right):
 
 - **Top row, 46 px.** On macOS, the window buttons sit at the left, **HERDR** sits centered in Doto Bold at 20 px, and the fold button is at the right (16 px from the edge). In full screen or on other systems, a search field takes the row, and HERDR moves down next to the icon at 26 px.
-- **Icon row, 48 px.** A 28 px orange (`#ff5a14`) circle with a dark dot (the logo mark). Next to it is the vent: 7 rows of 4 px round holes with 3 px gaps, in the border color `#cfccc4`. The vent fills the row, uses only whole holes and keeps equal space on both sides (about 19 px).
+- **Icon row, 48 px.** A 28 px orange (`#ff5a14`) circle with a dark dot (the dial). Next to it is the vent: 7 rows of 4 px round holes with 3 px gaps, in the border color `#cfccc4`. The vent fills the row, uses only whole holes and keeps equal space on both sides (about 19 px).
 - **SPACES**, an 11 px IBM Plex Mono label with a + button. Each space is a row with a 9 px rounded-square color mark (orange, yellow `#f2b300`, green, blue `#2c5cff`, grey or ink), the name, the git branch, and a keycap with its shortcut (⌃1, ⌃2…). The keycap is a 20 px two-layer cap: the border color behind, a white face on top, in Plex Mono 10.5 px.
 - **AGENTS**, with a count and a sort button. When sorted by status, the agents group under "Needs you", "Working", "Done" and "Idle" (idle folds away). Each row has the agent's icon, its space and tab, its age in Plex Mono, and its status mark at the right edge.
 - **Foot, 32 px**, behind a hairline: the machine picker ("This computer") on the left. On the right are sound, theme and settings buttons.
@@ -30,10 +30,10 @@ Left to right: a 268 px sidebar, then the work area (a 46 px tab row over the sh
 - **Needs you:** a steady 8 px deep-orange lamp, with "Needs you" in 11 px medium beside it in full rows.
 - **Done:** a steady 8 px blue lamp.
 - **Idle:** an 8 px ring in the idle color.
-- **The logo mark** follows the most urgent state: it pulses for needs you, shows a spinning orbit while working, and turns into a blue dot for done.
+- **The dial** follows the most urgent state: it pulses for needs you, shows a spinning orbit while working, and turns into a blue dot for done.
 - **The vent:** when any agent in any space finishes (working → done, or working → idle when you were watching it) or needs you, the holes glow softly 3 times in 2.7 s, green or red. Needs you wins. The glow is a smooth fade between the hole color and the status color, redrawn every 40 ms.
 - **Sounds:** Herdr plays `sounds/instrument-done.mp3` (rising square blips) and `sounds/instrument-blocked.mp3` (falling blips). When you watched an agent finish, Herdr stays silent, so the sidebar plays the done sound itself, and the sound always matches the glow. The sound button mutes both sounds (it writes `sounds.enabled` in `settings.json`). The glow keeps going.
-- **The fold button** (or ⌘B) folds the sidebar to a 76 px rail. The rail shows the logo mark, a 7 × 3 vent, the expand and + buttons side by side, 52 px space and agent cells (color mark left, status mark right) and sound / theme / settings in the foot.
+- **The fold button** (or ⌘B) folds the sidebar to a 76 px rail. The rail shows the dial, a 7 × 3 vent, the expand and + buttons side by side, 52 px space and agent cells (color mark left, status mark right) and sound / theme / settings in the foot.
 - **Theme button** opens a small popup: light, dark, or match the system, and dark or matching terminals for the light theme.
 - **⌘/** opens the keyboard shortcuts in a dialog with 12 px corners.
 - **Space colors:** right-click a space for its menu. The color row is ordered orange, yellow, green, blue, grey, ink.
@@ -69,6 +69,6 @@ Left to right: a 268 px sidebar, then the work area (a 46 px tab row over the sh
 - A working agent shows a turning green reel in its row, its tab and its pane header. A blocked one shows a deep-orange lamp and "Needs you".
 - When an agent finishes, the vent glows green 3 times and the done sound plays, whether or not you're watching that agent. Needs you glows red.
 - The sound button mutes the sounds and keeps the glow.
-- Folding the sidebar gives the 76 px rail with the logo mark, a small vent, expand and + side by side, and sound / theme / settings in the foot.
+- Folding the sidebar gives the 76 px rail with the dial, a small vent, expand and + side by side, and sound / theme / settings in the foot.
 - With no space open, the sheet has 11 px corners and the + lines up with its left edge.
 - Switching to dark recolors the editor's syntax colors without reopening the file.
