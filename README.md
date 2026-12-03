@@ -18,6 +18,8 @@ By hand:
 
 To build it from scratch, give your agent [RECIPE.md](RECIPE.md).
 
+Herdr TE is a fan project. It is not affiliated with or endorsed by Teenage Engineering.
+
 ## License
 
 Apache License 2.0, the same as Herdr. Some mods are changed copies of Herdr's built-in mods: see [NOTICE](NOTICE).
