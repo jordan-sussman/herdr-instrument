@@ -61,7 +61,7 @@ export default class SheetSide extends View {
       .when(Boolean(hint) && width >= 210, el => el.child(div().flex_none().text_size(11).child(hint)));
   }
 
-  logoMark(t) {
+  dial(t) {
     const states = new Set(agents().map(a => a.status));
     if (states.has("blocked")) return div().size(10).rounded_full().bg(t.accent_foreground)
       .loop("width", { from: 6, to: 14, period: 800 }).loop("height", { from: 6, to: 14, period: 800 });
@@ -112,11 +112,11 @@ export default class SheetSide extends View {
 
   logo(t, narrow) {
     if (narrow) return v_flex().flex_none().pt(6).pb(4).gap(8).items_center()
-      .child(div().size(28).flex_none().rounded_full().bg(t.accent).flex().items_center().justify_center().child(this.logoMark(t)))
+      .child(div().size(28).flex_none().rounded_full().bg(t.accent).flex().items_center().justify_center().child(this.dial(t)))
       .child(h_flex().w(46).h(18).child(this.grille(t, 3)));
     return h_flex().flex_none().h(48).px(16).gap(8).items_center()
       .child(div().size(28).flex_none().rounded_full().bg(t.accent).flex().items_center().justify_center()
-        .child(this.logoMark(t)))
+        .child(this.dial(t)))
       .when(!wordmarkOnTop(), el => el.child(this.wordmark(t, 26)))
       .child(this.grille(t).ml(8));
   }
