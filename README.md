@@ -1,8 +1,17 @@
 # Instrument
 
-A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop app. It's calm, hardware-like and easy to read at a glance, in light or dark. Tape reels turn while your agents work, status lights show where each one stands, and a speaker vent glows and chimes when one finishes or needs you. Files, search, Git and an editor are all built in.
+A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop app. It's calm, hardware-like and easy to read at a glance.
 
 ![Instrument](preview.png)
+
+## Features
+
+- Light and dark themes, plus a light theme with dark terminals
+- A turning tape reel while an agent works, and steady lamps for needs you, done and idle
+- A speaker vent that glows, and a chime, when an agent finishes or needs you
+- Built-in files, search, Git and a code editor
+- Space keycaps with ⌃1–⌃9 shortcuts
+- IBM Plex type and a dot-matrix HERDR wordmark
 
 ## Install
 
