@@ -99,6 +99,41 @@ export async function coreMachines() {
   return result.code === 0 ? (JSON.parse(result.stdout).machines ?? []).filter(m => !m.temporary) : null;
 }
 
+// Moves spaces until Herdr's order is `target` (ids). Simulates the batch so later
+// indexes include earlier moves. Returns the machines it touched.
+function moveAll(sp, target) {
+  const order = sp.map(w => w.id);
+  const machineOf = new Map(sp.map(w => [w.id, w.machine ?? null]));
+  const moved = new Set();
+  for (let i = 0; i < target.length; i++) {
+    const from = order.indexOf(target[i]);
+    if (from === i || from === -1) continue;
+    run("space.move", { id: target[i], index: i + 1 });
+    moved.add(machineOf.get(target[i]));
+    order.splice(i, 0, order.splice(from, 1)[0]);
+  }
+  return [...moved];
+}
+
+// The order after dropping `from` on `over`: a main space moves with its worktrees,
+// landing below `over`'s group when dragged down and above it when dragged up.
+// `rows`: the sidebar's rows, each worktree right after its main space.
+export function dropOrder(rows, from, over) {
+  const ids = rows.map(r => r.w.id);
+  const tree = new Set(rows.filter(r => r.tree).map(r => r.w.id));
+  const whole = !tree.has(from);
+  const start = (list, id) => { let i = list.indexOf(id); while (whole && i > 0 && tree.has(list[i])) i--; return i; };
+  const end = (list, i) => { let j = i + 1; while (whole && tree.has(list[j])) j++; return j; };
+  const a = ids.indexOf(from), o = ids.indexOf(over);
+  if (a === -1 || o === -1) return null;
+  const moving = ids.slice(a, end(ids, a));
+  if (moving.includes(over)) return null;
+  const rest = ids.filter(id => !moving.includes(id));
+  const s = start(rest, over);
+  const at = o > a ? end(rest, s) : s;
+  return [...rest.slice(0, at), ...moving, ...rest.slice(at)];
+}
+
 export class SpaceList {
   constructor(cx, persist) {
     this.persist = persist;
@@ -349,6 +384,16 @@ export class SpaceList {
     openOverlay({ mod: "te-side", kind: "popup", width: 216, height: 260, props: { menu: "space", space: w.id } });
   }
 
+  // Drops the dragged space on the last row it passed over, so letting go
+  // below the last row still lands where the drop line was.
+  drop() {
+    const { pressed: from, over } = this;
+    this.pressed = this.over = null;
+    if (from === null || over === null || from === over) return;
+    const target = dropOrder(this.out ?? [], from, over);
+    if (target) moveAll(spaces(), target);
+  }
+
   orderingDue(now, ms) {
     return this.ordering && now - this.ordering.at >= 1000
       && this.ordering.machines.every(name => ms.some(m => m.name === name && m.layout === "ready"));
@@ -364,23 +409,28 @@ export class SpaceList {
         this.shown.add(w.id);
       return { w, i, g: this.git[key] ?? null };
     });
-    const mains = new Set(list.filter((r) => r.g && !r.g.linked).map((r) => r.g.repo));
-    const nested = (r) => r.g?.linked && mains.has(r.g.repo);
-    const worktrees = new Map();
+    const isMain = (r) => r.g && !r.g.linked;
+    const firstMain = new Map();
+    for (const r of list) if (isMain(r) && !firstMain.has(r.g.repo)) firstMain.set(r.g.repo, r.w.id);
+    const nested = (r) => r.g?.linked && firstMain.has(r.g.repo);
+    // A worktree stays under the nearest checkout of its repo above it, so with two
+    // spaces in one repo, moving one doesn't pull the other's worktrees along.
+    const kids = new Map(); // main space id -> its worktree rows
+    const above = new Map(); // repo -> the last main space seen
     for (const r of list) {
+      if (isMain(r)) above.set(r.g.repo, r.w.id);
       if (!nested(r)) continue;
-      if (!worktrees.has(r.g.repo)) worktrees.set(r.g.repo, []);
-      worktrees.get(r.g.repo).push({ ...r, tree: true });
+      const parent = above.get(r.g.repo) ?? firstMain.get(r.g.repo);
+      if (!kids.has(parent)) kids.set(parent, []);
+      kids.get(parent).push({ ...r, tree: true });
     }
     const out = [];
-    const placed = new Set(); // repos whose worktrees are listed (under the first of its spaces)
     for (const r of list) {
       if (nested(r)) continue;
       out.push({ ...r, tree: false });
-      if (!r.g || r.g.linked || placed.has(r.g.repo)) continue;
-      placed.add(r.g.repo);
-      for (const k of worktrees.get(r.g.repo) ?? []) out.push(k);
+      for (const k of kids.get(r.w.id) ?? []) out.push(k);
     }
+    this.out = out;
     // Simulate the batch so later indexes include earlier moves. An attempted
     // write can lose a sync conflict: allow the echo to settle before retrying.
     const top = out.filter(r => !r.tree).map(r => r.w.id);
@@ -391,16 +441,8 @@ export class SpaceList {
     if (order.every((id, i) => id === target[i])) {
       this.ordering = null;
     } else if (this.ordering?.key !== key || this.orderingDue(now, ms)) {
-      const moved = new Set();
       this.ordering = { key, at: Date.now(), machines: [] };
-      for (let i = 0; i < out.length; i++) {
-        const from = order.indexOf(out[i].w.id);
-        if (from === i) continue;
-        run("space.move", { id: out[i].w.id, index: i + 1 });
-        moved.add(out[i].w.machine ?? null);
-        order.splice(i, 0, order.splice(from, 1)[0]);
-      }
-      this.ordering.machines = [...moved];
+      this.ordering.machines = moveAll(sp, target);
     }
     return out.filter(r => this.shown.has(r.w.id));
   }
@@ -567,14 +609,10 @@ export class SpaceList {
         }
       })
       .on_mouse_up("left", (_e, cx) => {
-        const from = this.pressed;
-        const over = this.over;
-        this.pressed = null;
-        this.over = null;
-        if (from !== null && over === w.id && from !== w.id) {
-          const index = spaces().findIndex(s => s.id === w.id);
-          if (index !== -1) run("space.move", { id: from, index: index + 1 });
-        } else if (from === w.id) run("space.select", { id: w.id });
+        if (this.pressed === w.id && this.over === w.id) {
+          this.pressed = this.over = null;
+          run("space.select", { id: w.id });
+        } else this.drop();
         cx.notify();
       })
       .on_mouse_down("right", () => this.menu(w))
