@@ -383,6 +383,8 @@ export class SpaceList {
     }
     // Simulate the batch so later indexes include earlier moves. An attempted
     // write can lose a sync conflict: allow the echo to settle before retrying.
+    const top = out.filter(r => !r.tree).map(r => r.w.id);
+    if (JSON.stringify(top) !== JSON.stringify(shared("te-side.mains"))) setShared("te-side.mains", top);
     const order = sp.map(w => w.id);
     const target = out.map(r => r.w.id);
     const key = JSON.stringify([order, target, ms]);
@@ -495,8 +497,8 @@ export class SpaceList {
   // and master/main go: nearly every space is on one. When the row is full, it
   // and the name both start from their text's width and give way in proportion.
   keycap(w, t) {
-    const n = spaces().findIndex(s => s.id === w.id) + 1;
-    const k = keys().find(k => k.section === "global" && k.action === `space.select:${n}`);
+    const n = (shared("te-side.mains") ?? []).indexOf(w.id) + 1;
+    const k = n > 0 && keys().find(k => k.action === `te-side.space${n}`);
     if (!k) return div();
     // Two rounded layers, not a thick bottom border: uneven border widths make lumpy corners.
     return div().flex_none().h(20).p(1).pb(3).rounded(6).bg(t.border)
