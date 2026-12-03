@@ -1,6 +1,6 @@
 # Instrument
 
-A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop app. It's calm, hardware-like and easy to read at a glance.
+A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop app.
 
 ![Instrument](preview.png)
 
