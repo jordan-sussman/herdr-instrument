@@ -1,6 +1,6 @@
 # Instrument
 
-Herdr, redesigned like a piece of Teenage Engineering hardware. See what every agent is doing without reading a word: tape reels spin while they work, status lights show the rest, and a speaker vent glows and chimes the moment one finishes or needs you. Calm and minimal, in light or dark, with files, search, Git and a code editor built in.
+A calm, minimal layout and theme for Herdr, inspired by Teenage Engineering hardware: warm greys, orange accents and clean type, in light or dark. Tape reels spin while agents work, status lights show the rest, and a speaker vent glows and chimes when one finishes or needs you. Files, search, Git and a code editor are built in.
 
 ![Instrument](preview.png)
 
