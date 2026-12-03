@@ -228,7 +228,11 @@ export default class SheetSide extends View {
           this.revealSpace();
           cx.notify();
         })
-        .on_mouse_up("left", (_e, cx) => this.cancelSpaceDrag(cx))
+        .on_mouse_up("left", (_e, cx) => {
+          if (this.spaces.pressed === null) return;
+          this.spaces.drop();
+          cx.notify();
+        })
         .children(spaceRows));
   }
 
