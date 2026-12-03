@@ -1,3 +1,4 @@
+// Based on Herdr's built-in help mod (Apache License 2.0), changed for the TE layout.
 // The keybind list (Herdr's prefix+?), grouped, filterable by typing.
 // Reads keys.json through keys(); edit keys.json to change any of them.
 

@@ -1,3 +1,4 @@
+// Based on Herdr's built-in sheet-tabs mod (Apache License 2.0), changed for the TE layout.
 import { View, div, svg } from "gpui-kit";
 import { Button, h_flex, Scrollbar, ScrollHandle } from "gpui-base";
 import { spaces, panes, checking, run, openOverlay, theme, window, shared, setShared, layout, settings } from "herdr";
