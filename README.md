@@ -7,7 +7,7 @@ A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop
 ## Features
 
 - Light and dark themes, plus a light theme with dark terminals, switched from the sidebar
-- Tape reels that turn while agents work, with a large one at the top of the sidebar, and status lights for needs you, done, and idle
+- Tape reels that spin while agents work, and status lights for everything else
 - A speaker vent that glows and chimes when an agent finishes or needs you, with a mute button
 - Built-in file explorer, search, Git and a code editor
 - Space keycaps with ⌃1–⌃9 shortcuts
