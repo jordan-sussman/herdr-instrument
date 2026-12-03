@@ -14,3 +14,7 @@ Ask your agent to add it from `herdr.dev/layouts`, or copy it by hand:
 4. Restart Herdr, then switch to the layout with `ctrl-shift-l`.
 
 [RECIPE.md](RECIPE.md) describes the whole layout, so an agent can build it from scratch.
+
+## License
+
+Apache License 2.0, the same license as Herdr. Some mods are changed copies of Herdr's built-in mods: see [NOTICE](NOTICE).

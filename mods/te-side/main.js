@@ -1,3 +1,4 @@
+// Based on Herdr's built-in sheet-side mod (Apache License 2.0), changed for the TE layout.
 import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { agents, appHome, checking, keys, layout, notify, openOverlay, playSound, props, readTextFile, run, settings, spaces, theme, updates, window, writeTextFile } from "herdr";

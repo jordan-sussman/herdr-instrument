@@ -1,0 +1,10 @@
+Herdr TE
+Copyright 2026 jordan-sussman
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The mods te-changes, te-files, te-help, te-pane, te-side and te-tabs are
+changed copies of Herdr's built-in mods changes, files, help, sheet-pane,
+sheet-side and sheet-tabs (version 0.1.19), which Herdr ships under the
+Apache License, Version 2.0. They were changed for this layout.
+Herdr: https://herdr.dev

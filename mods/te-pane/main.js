@@ -1,3 +1,4 @@
+// Based on Herdr's built-in sheet-pane mod (Apache License 2.0), changed for the TE layout.
 import { View, div, svg, image } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { panes, props, run, theme, home } from "herdr";
