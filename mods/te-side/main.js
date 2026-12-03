@@ -1,7 +1,7 @@
 // Based on Herdr's built-in sheet-side mod (Apache License 2.0), changed for the TE layout.
 import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
-import { agents, appHome, checking, keys, layout, notify, openOverlay, playSound, props, readTextFile, run, settings, spaces, theme, updates, window, writeTextFile } from "herdr";
+import { agents, appHome, checking, keys, layout, nextCommand, notify, openOverlay, playSound, props, readTextFile, run, settings, shared, spaces, theme, updates, window, writeTextFile } from "herdr";
 import { AgentList, groupedBySpace } from "./agents.js";
 import { SidebarMenu, formatShortcut, icon } from "./menus.js";
 import { SpaceList } from "./spaces.js";
@@ -28,6 +28,14 @@ export default class SheetSide extends View {
     const options = props();
     if (options?.menu) { this.menu = new SidebarMenu(options, cx); return; }
     this.part = options?.part ?? "spaces";
+    // ctrl-1…9 in layout:te count main spaces only; worktree spaces have no number.
+    cx.spawn(async () => {
+      for (;;) {
+        const n = /^space(\d)$/.exec(await nextCommand())?.[1];
+        const id = n && shared("te-side.mains")?.[n - 1];
+        if (id) run("space.select", { id });
+      }
+    });
     const persist = !checking();
     if (this.part === "spaces") {
       this.spaces = new SpaceList(cx, persist);

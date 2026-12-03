@@ -1,6 +1,15 @@
 {
   "layout:te": {
     "cmd-/": "mod.open:te-help",
-    "cmd-shift-/": "mod.open:te-help"
+    "cmd-shift-/": "mod.open:te-help",
+    "ctrl-1": "te-side.space1",
+    "ctrl-2": "te-side.space2",
+    "ctrl-3": "te-side.space3",
+    "ctrl-4": "te-side.space4",
+    "ctrl-5": "te-side.space5",
+    "ctrl-6": "te-side.space6",
+    "ctrl-7": "te-side.space7",
+    "ctrl-8": "te-side.space8",
+    "ctrl-9": "te-side.space9"
   }
 }
