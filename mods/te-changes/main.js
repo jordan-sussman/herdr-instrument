@@ -1,10 +1,27 @@
 // Based on Herdr's built-in changes mod (Apache License 2.0), changed for the TE layout.
-import { View, div } from "gpui-kit";
+import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, v_virtual_list } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, props, shared } from "herdr";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, props, run, setShared, shared } from "herdr";
 
 // The panels share data in one VM, but their host tasks belong to separate copies.
 const scans = globalThis[Symbol.for("herdr.repoStatus.v2")] ??= new Map();
+
+// Opens a file in this tab's TE editor, splitting one off the focused pane when the tab has none.
+// shortcut: tracks one editor per tab; an editor the person split off by hand is not reused.
+function openInEditor(file, line, on) {
+  const tab = spaces().find(s => s.active)?.tabs.find(t => t.active)?.id;
+  const editors = shared("te-editor.tabs") ?? {};
+  const id = editors[tab];
+  if (id && panes().some(p => p.tab === tab && p.mod === "te-editor")) {
+    setShared(`te-editor.open:${id}`, { file, line, on, n: Date.now() });
+    return;
+  }
+  const fresh = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const live = new Set(spaces().flatMap(s => s.tabs.map(t => t.id)));
+  const kept = Object.fromEntries(Object.entries(editors).filter(([t]) => live.has(t)));
+  setShared("te-editor.tabs", { ...kept, [tab]: fresh });
+  run("pane.split", { direction: "right", mod: "te-editor", props: { id: fresh, file, line, on } });
+}
 
 async function repoStatus(root, on, { after, visiting, urgent, allowInactive }, cx, current) {
   const repo = JSON.stringify([on, root]), now = Date.now();
@@ -152,7 +169,8 @@ export default class Changes extends View {
     const visiting = next !== this.context?.key;
     if (visiting) {
       this.context?.watch?.pending?.cancel();
-      this.context = { key: next, on, dirtyAt: 0 }; this.root = null; this.files = []; this.open = null;
+      const kept = this.root ? { root: this.root, open: this.open, closed: this.closed } : null;
+      this.context = { key: next, on, dirtyAt: 0, kept }; this.root = null; this.files = []; this.open = null;
       this.setLines([]); this.message = ""; this.input.set_value(""); this.error = null; this.note = null; this.closed = false; this.limited = false;
       this.loading = false;
     }
@@ -218,6 +236,7 @@ export default class Changes extends View {
         }
         if (!this.current(context)) return;
         this.root = root; this.on = on; this.hasHead = hasHead; this.files = files; this.limited = entries.length > 1000; this.error = null;
+        if (context.kept?.root === root) { this.open = context.kept.open; this.closed = context.kept.closed; context.kept = null; }
         if (this.open && !files.some((f) => f.path === this.open)) { this.open = null; this.setLines([]); }
         // The first file's diff shows until you pick another.
         if (!this.open && !this.closed && files.length) this.open = files[0].path;
@@ -327,9 +346,15 @@ export default class Changes extends View {
       .child(div().flex_1().min_h(44).max_h(this.files.length * 28 + 12).relative().border_b(1).border_color(t.border)
         .child(v_flex().id("changes-list").absolute().inset_0().overflow_y_scroll().p(6).children(this.files.map((f) => {
         const parts = f.path.split("/"), name = parts.pop();
+        const openable = this.hoverRow === f.path && f.status !== "D";
         return h_flex().id(`change-${f.path}`).h(28).flex_none().px(8).gap(8).items_center().rounded(7).cursor_pointer().when(this.open === f.path, (e) => e.bg(t.selected)).hover((s) => s.bg(t.hover)).on_click((_e, cx) => this.pick(f.path, cx))
+          .on_hover((over, cx) => { this.hoverRow = over ? f.path : this.hoverRow === f.path ? null : this.hoverRow; cx.notify(); })
           .child(div().w(14).text_size(11).text_color(f.status === "A" ? t.ansi2 : f.status === "D" ? t.ansi1 : f.status === "U" ? t.ansi1 : t.blocked).child(f.status))
           .child(h_flex().flex_1().min_w(0).child(div().text_color(t.dim).truncate().child(parts.length ? parts.join("/") + "/" : "")).child(div().max_w(260).min_w(0).truncate().child(name)))
+          .when(openable, (e) => e.child(div().id(`open-${f.path}`).size(20).flex_none().flex().items_center().justify_center().rounded(5)
+            .text_color(t.dim).hover((s) => s.bg(t.selected).text_color(t.foreground)).cursor_pointer().tooltip("Open in editor")
+            .on_click((_e, cx) => { cx.stop_propagation(); openInEditor(`${this.root}/${f.path}`, null, this.on); })
+            .child(svg("mods/workspace-chrome/square-pen.svg").size(13).flex_none())))
           .when(f.add > 0, (e) => e.child(div().text_size(11).text_color(t.ansi2).child(`+${f.add}`))).when(f.del > 0, (e) => e.child(div().text_size(11).text_color(t.ansi1).child(`−${f.del}`)));
       })).when(!this.files.length, (e) => e.child(div().p(8).text_color(t.dim).child(this.error || (this.loading ? "Loading changes…" : this.root ? "No uncommitted changes" : "No folder")))))
         .child(Scrollbar.vertical("changes-list").absolute().inset_0()))
