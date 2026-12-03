@@ -6,21 +6,21 @@ import { exec, focused, panes, props, run, settings, setShared, shared, spaces, 
 // shortcut: results stop at MAX_LINES matches; add paging if that is too few.
 const MAX_LINES = 400;
 
-// Opens a file in this tab's TE editor, splitting one off the focused pane when the tab has none.
+// Opens a file in this tab's Instrument editor, splitting one off the focused pane when the tab has none.
 // shortcut: tracks one editor per tab; an editor the person split off by hand is not reused.
 function openInEditor(file, line, on) {
   const tab = spaces().find(s => s.active)?.tabs.find(t => t.active)?.id;
-  const editors = shared("te-editor.tabs") ?? {};
+  const editors = shared("instrument-editor.tabs") ?? {};
   const id = editors[tab];
-  if (id && panes().some(p => p.tab === tab && p.mod === "te-editor")) {
-    setShared(`te-editor.open:${id}`, { file, line, on, n: Date.now() });
+  if (id && panes().some(p => p.tab === tab && p.mod === "instrument-editor")) {
+    setShared(`instrument-editor.open:${id}`, { file, line, on, n: Date.now() });
     return;
   }
   const fresh = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const live = new Set(spaces().flatMap(s => s.tabs.map(t => t.id)));
   const kept = Object.fromEntries(Object.entries(editors).filter(([t]) => live.has(t)));
-  setShared("te-editor.tabs", { ...kept, [tab]: fresh });
-  run("pane.split", { direction: "right", mod: "te-editor", props: { id: fresh, file, line, on } });
+  setShared("instrument-editor.tabs", { ...kept, [tab]: fresh });
+  run("pane.split", { direction: "right", mod: "instrument-editor", props: { id: fresh, file, line, on } });
 }
 
 function location() {
@@ -54,7 +54,7 @@ export default class Search extends View {
         const root = top?.code === 0 ? top.stdout.trim() : cwd;
         // head stops rg once there are enough lines: a one-letter query in a big repo prints ~100 MB.
         const r = await exec("sh", ["-c", `rg --line-number --no-heading --color never --fixed-strings --smart-case --max-columns 300 --max-count 50 -- "$1" . < /dev/null | head -n ${MAX_LINES + 1}`,
-          "te-search", query], { cwd: root, on, timeout: 15000 });
+          "instrument-search", query], { cwd: root, on, timeout: 15000 });
         if (asked !== this.asked) return;
         // The pipe hides rg's exit code: an error is stderr with no matches.
         if (!r.stdout.trim() && r.stderr.trim()) throw new Error(r.stderr.trim());
@@ -104,7 +104,7 @@ export default class Search extends View {
           .child(div().flex_1().min_w(0).truncate().child(text))),
       ]))
       .when(this.limited, el => el.child(div().p(8).text_size(11).text_color(t.dim).child(`Showing the first ${MAX_LINES} matches`)));
-    return v_flex().id("te-search").size_full().min_h(0).overflow_hidden().text_color(t.foreground).text_size(13)
+    return v_flex().id("instrument-search").size_full().min_h(0).overflow_hidden().text_color(t.foreground).text_size(13)
       .when(!bare, el => el.rounded(10).bg(t.background).border_1().border_color(t.border))
       .child(header)
       .child(div().flex_none().px(12).pb(8).child(Input.new(this.input).h(32).px(12).items_center().rounded(8)

@@ -22,7 +22,7 @@ Left to right: a 268 px sidebar, then the work area (a 46 px tab row over the sh
 
 **Type:** IBM Plex Sans for the UI, IBM Plex Mono for terminals, labels and the editor, and Doto for HERDR.
 
-**Themes:** `te-light` (chrome `#d9d7d1`, ink `#141414`, dim `#615e54`) and `te-dark` (chrome `#0f0f0e`, surface `#1a1917`, ink `#f0eee8`). Status colors: working green `#1c9a51` (dark `#26c066`), needs you `#c43a00` (dark `#ff5a14`), done blue `#2c5cff`, idle `#8e8775`. `te-light-ink` is the light theme with dark terminals.
+**Themes:** `instrument-light` (chrome `#d9d7d1`, ink `#141414`, dim `#615e54`) and `instrument-dark` (chrome `#0f0f0e`, surface `#1a1917`, ink `#f0eee8`). Status colors: working green `#1c9a51` (dark `#26c066`), needs you `#c43a00` (dark `#ff5a14`), done blue `#2c5cff`, idle `#8e8775`. `instrument-light-ink` is the light theme with dark terminals.
 
 ## How it behaves
 
@@ -32,7 +32,7 @@ Left to right: a 268 px sidebar, then the work area (a 46 px tab row over the sh
 - **Idle:** an 8 px ring in the idle color.
 - **The logo mark** follows the most urgent state: it pulses for needs you, shows a spinning orbit while working, and turns into a blue dot for done.
 - **The vent:** when any agent in any space finishes (working → done, or working → idle when you were watching it) or needs you, the holes glow softly 3 times in 2.7 s, green or red. Needs you wins. The glow is a smooth fade between the hole color and the status color, redrawn every 40 ms.
-- **Sounds:** Herdr plays `sounds/te-done.mp3` (rising square blips) and `sounds/te-blocked.mp3` (falling blips). When you watched an agent finish, Herdr stays silent, so the sidebar plays the done sound itself, and the sound always matches the glow. The sound button mutes both sounds (it writes `sounds.enabled` in `settings.json`). The glow keeps going.
+- **Sounds:** Herdr plays `sounds/instrument-done.mp3` (rising square blips) and `sounds/instrument-blocked.mp3` (falling blips). When you watched an agent finish, Herdr stays silent, so the sidebar plays the done sound itself, and the sound always matches the glow. The sound button mutes both sounds (it writes `sounds.enabled` in `settings.json`). The glow keeps going.
 - **The fold button** (or ⌘B) folds the sidebar to a 76 px rail. The rail shows the logo mark, a 7 × 3 vent, the expand and + buttons side by side, 52 px space and agent cells (color mark left, status mark right) and sound / theme / settings in the foot.
 - **Theme button** opens a small popup: light, dark, or match the system, and dark or matching terminals for the light theme.
 - **⌘/** opens the keyboard shortcuts in a dialog with 12 px corners.
@@ -42,13 +42,13 @@ Left to right: a 268 px sidebar, then the work area (a 46 px tab row over the sh
 
 ## Built from
 
-- `layouts/te.json`: a root row of `sidebar` (column: `sidebar-top` 46 px → `te-side {part: "top"}`; `sidebar-lists` with `spaces` and `agents` blocks, weight 1, min 90, → `te-side {part: "spaces" | "agents"}`; `sidebar-footer` 32 px → `te-side {part: "foot"}`) and `work` (column: `tabs` 46 px → `te-tabs`; `work-body` row with `sheet-left-margin` 8 px, `sheet`, `sheet-right-margin` 8 px; `work-bottom` 8 px). `sheet` is a row of `main-stack` and `panel`. `main-stack` is a stack of the `main` tab block (`te-pane` headers 32 px high) and `empty` (a column with `background: "background"` holding `te-empty`). `panel` is a stack of `te-files`, `te-search` and `te-changes`, all `bare`. Option `pane_gaps` (off / 4 / 8 / 12) gives rounded, gapped panes, and 11 px corners on `empty`. `te-tabs` selects `empty` when no space is open and `main` otherwise.
-- Mods: `te-side` (sidebar: `main.js`, `spaces.js`, `agents.js`, `menus.js`, `sidebar.js`, plus SVGs `reel`, `orbit`, `sound-on`, `sound-off`, `contrast`), `te-tabs`, `te-pane`, `te-files`, `te-search`, `te-changes`, `te-editor`, `te-empty` (the "No space open" sheet), `te-help` (dialog 640 × 520) and `te-theme` (popup 280 × 184). Most are clones of the shipped `sheet-*`, `files`, `changes` and `help` mods, version 0.1.19.
+- `layouts/instrument.json`: a root row of `sidebar` (column: `sidebar-top` 46 px → `instrument-side {part: "top"}`; `sidebar-lists` with `spaces` and `agents` blocks, weight 1, min 90, → `instrument-side {part: "spaces" | "agents"}`; `sidebar-footer` 32 px → `instrument-side {part: "foot"}`) and `work` (column: `tabs` 46 px → `instrument-tabs`; `work-body` row with `sheet-left-margin` 8 px, `sheet`, `sheet-right-margin` 8 px; `work-bottom` 8 px). `sheet` is a row of `main-stack` and `panel`. `main-stack` is a stack of the `main` tab block (`instrument-pane` headers 32 px high) and `empty` (a column with `background: "background"` holding `instrument-empty`). `panel` is a stack of `instrument-files`, `instrument-search` and `instrument-changes`, all `bare`. Option `pane_gaps` (off / 4 / 8 / 12) gives rounded, gapped panes, and 11 px corners on `empty`. `instrument-tabs` selects `empty` when no space is open and `main` otherwise.
+- Mods: `instrument-side` (sidebar: `main.js`, `spaces.js`, `agents.js`, `menus.js`, `sidebar.js`, plus SVGs `reel`, `orbit`, `sound-on`, `sound-off`, `contrast`), `instrument-tabs`, `instrument-pane`, `instrument-files`, `instrument-search`, `instrument-changes`, `instrument-editor`, `instrument-empty` (the "No space open" sheet), `instrument-help` (dialog 640 × 520) and `instrument-theme` (popup 280 × 184). Most are clones of the shipped `sheet-*`, `files`, `changes` and `help` mods, version 0.1.19.
 - Shipped art it borrows: `mods/workspace-chrome/*.svg` (chevrons, plus, pin, sidebar), `mods/tabs/win-*.svg`, `mods/pane/*`.
 - `herdr` calls: `agents`, `spaces`, `panes`, `layout`, `theme`, `settings`, `shared` / `setShared`, `playSound`, `openOverlay`, `run` (`layout.resize`, `layout.show`, `layout.hide`, `layout.select`, `pane.focus`, `pane.split`, `space.select`, `space.new`, `app.settings`), `readTextFile` / `writeTextFile` (the editor, and `settings.json` for the sound switch), `exec` (`git`, `rg`, `sh`) and `hc` (machines and pins).
-- `themes/te-light.json`, `te-dark.json` and `te-light-ink.json`. `sounds/te-done.mp3` and `te-blocked.mp3`. `keys.json`: a `layout:te` section mapping `cmd-/` and `cmd-shift-/` to `mod.open:te-help`.
+- `themes/instrument-light.json`, `instrument-dark.json` and `instrument-light-ink.json`. `sounds/instrument-done.mp3` and `instrument-blocked.mp3`. `keys.json`: a `layout:instrument` section mapping `cmd-/` and `cmd-shift-/` to `mod.open:instrument-help`.
 - Fonts (not included, all free): IBM Plex Sans and IBM Plex Mono from github.com/IBM/plex (use the **static** TTFs, because the variable ones give no weights), and Doto from Google Fonts. Put them in `fonts/` and set `"font": "IBM Plex Mono"` and `"ui_font": "IBM Plex Sans"` in `settings.json`.
-- `settings.json` for the sounds: `"sounds": { "enabled": true, "done": "sounds/te-done.mp3", "blocked": "sounds/te-blocked.mp3" }`.
+- `settings.json` for the sounds: `"sounds": { "enabled": true, "done": "sounds/instrument-done.mp3", "blocked": "sounds/instrument-blocked.mp3" }`.
 
 ## Watch out
 
@@ -59,12 +59,12 @@ Left to right: a 268 px sidebar, then the work area (a 46 px tab row over the sh
 - `fs/promises` has no `appendFile`, so log with `exec` while debugging, or saves break.
 - The vent counts whole holes from its measured width, `on_size_change` ÷ zoom. Without that, the left column clips.
 - Repos with more than 4096 folders get no folder watch: Files and Git fall back to a 10 s poll.
-- Editing `keys.json` stops Herdr from adding new default shortcuts on upgrade. Merge only the `layout:te` section.
+- Editing `keys.json` stops Herdr from adding new default shortcuts on upgrade. Merge only the `layout:instrument` section.
 - With several editors open, Git follows the file opened last.
 
 ## Done when
 
-- `herdr-app check` passes for every `te-*` mod, and `layout.switch {"name": "te"}` shows the layout with no errors in `herdr-app status`.
+- `herdr-app check` passes for every `instrument-*` mod, and `layout.switch {"name": "instrument"}` shows the layout with no errors in `herdr-app status`.
 - HERDR is centered in the top row on macOS, and the vent fills the icon row with whole holes and equal side gaps.
 - A working agent shows a turning green reel in its row, its tab and its pane header. A blocked one shows a deep-orange lamp and "Needs you".
 - When an agent finishes, the vent glows green 3 times and the done sound plays, whether or not you're watching that agent. Needs you glows red.

@@ -249,7 +249,7 @@
           "id": "sidebar-top",
           "type": "block",
           "content": {
-            "mod": "te-side",
+            "mod": "instrument-side",
             "props": {
               "part": "top"
             }
@@ -267,7 +267,7 @@
               "id": "spaces",
               "type": "block",
               "content": {
-                "mod": "te-side",
+                "mod": "instrument-side",
                 "props": {
                   "part": "spaces"
                 }
@@ -281,7 +281,7 @@
               "id": "agents",
               "type": "block",
               "content": {
-                "mod": "te-side",
+                "mod": "instrument-side",
                 "props": {
                   "part": "agents"
                 }
@@ -303,7 +303,7 @@
           "id": "sidebar-footer",
           "type": "block",
           "content": {
-            "mod": "te-side",
+            "mod": "instrument-side",
             "props": {
               "part": "foot"
             }
@@ -338,7 +338,7 @@
           "id": "tabs",
           "type": "block",
           "content": {
-            "mod": "te-tabs"
+            "mod": "instrument-tabs"
           },
           "size": {
             "px": 46
@@ -375,7 +375,7 @@
                         "pane": {
                           "header": {
                             "content": {
-                              "mod": "te-pane"
+                              "mod": "instrument-pane"
                             },
                             "height": 32,
                             "program_background": true
@@ -405,7 +405,7 @@
                           "id": "empty-body",
                           "type": "block",
                           "content": {
-                            "mod": "te-empty"
+                            "mod": "instrument-empty"
                           }
                         }
                       ],
@@ -425,7 +425,7 @@
                           "id": "files",
                           "type": "block",
                           "content": {
-                            "mod": "te-files",
+                            "mod": "instrument-files",
                             "props": {
                               "bare": true
                             }
@@ -435,7 +435,7 @@
                           "id": "search",
                           "type": "block",
                           "content": {
-                            "mod": "te-search",
+                            "mod": "instrument-search",
                             "props": {
                               "bare": true
                             }
@@ -445,7 +445,7 @@
                           "id": "changes",
                           "type": "block",
                           "content": {
-                            "mod": "te-changes",
+                            "mod": "instrument-changes",
                             "props": {
                               "bare": true
                             }
@@ -507,8 +507,8 @@
   "title": "Instrument",
   "background": "chrome",
   "theme": {
-    "light": "te-light",
-    "dark": "te-dark"
+    "light": "instrument-light",
+    "dark": "instrument-dark"
   },
   "terminal_padding": [
     6,

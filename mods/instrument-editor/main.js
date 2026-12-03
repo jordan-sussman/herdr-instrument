@@ -1,4 +1,4 @@
-// A file editor pane. Files and Search open it with `te-editor.open:<id>` in shared state
+// A file editor pane. Files and Search open it with `instrument-editor.open:<id>` in shared state
 // (see openInEditor in those mods), so each tab keeps one editor.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, EditorState, Editor } from "gpui-base";
@@ -13,7 +13,7 @@ export default class TeEditor extends View {
   init(_props, cx) {
     const p = props() ?? {};
     this.focus = cx.focus_handle();
-    this.handled = shared(`te-editor.open:${p.id}`)?.n ?? 0;
+    this.handled = shared(`instrument-editor.open:${p.id}`)?.n ?? 0;
     this.load(p.file, p.line, p.on ?? null, cx);
   }
 
@@ -22,7 +22,7 @@ export default class TeEditor extends View {
     Object.assign(this, { file, on, saved: null, error: null, dirty: false });
     if (!file) return;
     // shortcut: one shared "last opened" file, not per editor; enough while each tab has one editor.
-    setShared("te-editor.file", { file, on });
+    setShared("instrument-editor.file", { file, on });
     cx.spawn(async cx => {
       try {
         const text = await readTextFile(file, { on });
@@ -62,7 +62,7 @@ export default class TeEditor extends View {
     cx.spawn(async cx => {
       try {
         await writeTextFile(file, text, this.saved);
-        setShared("te-editor.saved", Date.now());
+        setShared("instrument-editor.saved", Date.now());
         if (this.file !== file) return;
         this.saved = text;
         this.dirty = this.state.value() !== text;
@@ -76,7 +76,7 @@ export default class TeEditor extends View {
   revert(cx) { this.load(this.file, null, this.on, cx); cx.notify(); }
 
   takeRequest(cx) {
-    const request = shared(`te-editor.open:${props()?.id}`);
+    const request = shared(`instrument-editor.open:${props()?.id}`);
     if (!request || request.n <= this.handled) return;
     this.handled = request.n;
     if (request.file === this.file) {
@@ -123,15 +123,15 @@ export default class TeEditor extends View {
     }
     this.takeRequest(cx);
     const t = theme(), s = settings(), name = this.file?.split("/").pop() ?? "No file";
-    return v_flex().id("te-editor").track_focus(this.focus).size_full().min_h(0).bg(t.surface).text_color(t.foreground)
+    return v_flex().id("instrument-editor").track_focus(this.focus).size_full().min_h(0).bg(t.surface).text_color(t.foreground)
       .on_key_down((e, cx) => { if (e.keystroke === "cmd-s") { cx.stop_propagation(); this.save(cx); } })
       .child(h_flex().h(40).flex_none().px(14).gap(8).items_center().border_b(1).border_color(t.border)
         .child(div().font_family(s.font_family).text_size(13).child(name))
         .when(this.dirty, el => el.child(div().size(8).rounded_full().bg(t.accent)).child(div().text_size(12).text_color(t.muted).child("unsaved edits")))
         .when(Boolean(this.on), el => el.child(div().text_size(12).text_color(t.dim).child("read-only: on another machine")))
         .child(div().flex_1())
-        .child(this.button(t, "te-revert", "Revert", cx => this.revert(cx), false, !this.dirty))
-        .child(this.button(t, "te-save", "Save ⌘S", cx => this.save(cx), true, !this.dirty || Boolean(this.on))))
+        .child(this.button(t, "instrument-revert", "Revert", cx => this.revert(cx), false, !this.dirty))
+        .child(this.button(t, "instrument-save", "Save ⌘S", cx => this.save(cx), true, !this.dirty || Boolean(this.on))))
       .child(this.state
         ? div().flex_1().min_h(0).pl(6).flex().flex_col().child(Editor.new(this.state).font_family(s.font_family).text_size(s.font_size).flex_1().min_h(0))
         : div().p(14).text_color(this.error ? t.blocked : t.dim).child(this.error ?? (this.file ? "Loading…" : "No file")))

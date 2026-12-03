@@ -1,4 +1,4 @@
-// Based on Herdr's built-in files mod (Apache License 2.0), changed for the TE layout.
+// Based on Herdr's built-in files mod (Apache License 2.0), changed for the Instrument layout.
 // A lazy file browser for the focused pane's folder, with bounded read-only previews.
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, Editor, EditorState } from "gpui-base";
@@ -56,21 +56,21 @@ function location() {
 }
 const key = () => JSON.stringify(location());
 
-// Opens a file in this tab's TE editor, splitting one off the focused pane when the tab has none.
+// Opens a file in this tab's Instrument editor, splitting one off the focused pane when the tab has none.
 // shortcut: tracks one editor per tab; an editor the person split off by hand is not reused.
 function openInEditor(file, line, on) {
   const tab = spaces().find(s => s.active)?.tabs.find(t => t.active)?.id;
-  const editors = shared("te-editor.tabs") ?? {};
+  const editors = shared("instrument-editor.tabs") ?? {};
   const id = editors[tab];
-  if (id && panes().some(p => p.tab === tab && p.mod === "te-editor")) {
-    setShared(`te-editor.open:${id}`, { file, line, on, n: Date.now() });
+  if (id && panes().some(p => p.tab === tab && p.mod === "instrument-editor")) {
+    setShared(`instrument-editor.open:${id}`, { file, line, on, n: Date.now() });
     return;
   }
   const fresh = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const live = new Set(spaces().flatMap(s => s.tabs.map(t => t.id)));
   const kept = Object.fromEntries(Object.entries(editors).filter(([t]) => live.has(t)));
-  setShared("te-editor.tabs", { ...kept, [tab]: fresh });
-  run("pane.split", { direction: "right", mod: "te-editor", props: { id: fresh, file, line, on } });
+  setShared("instrument-editor.tabs", { ...kept, [tab]: fresh });
+  run("pane.split", { direction: "right", mod: "instrument-editor", props: { id: fresh, file, line, on } });
 }
 
 const under = (root, path) => `${root.endsWith("/") ? root : root + "/"}${path}`;
@@ -276,8 +276,8 @@ export default class Files extends View {
       const path = prefix ? `${prefix}/${entry.name}` : entry.name, open = this.folders.has(path), mark = this.marks[under(this.root, path)];
       out.push(h_flex().id(`file-${path}`).h(28).flex_none().pl(8 + depth * 18).pr(8).gap(7).items_center().rounded(7).cursor_pointer().hover(s => s.bg(t.hover))
         .cursor_pointer().on_click((_e, cx) => entry.dir ? this.toggle(path, cx) : openInEditor(under(this.root, path), null, this.on))
-        .child(entry.dir ? svg(`mods/te-files/chevron-${open ? "down" : "right"}.svg`).size(12).flex_none().text_color(t.dim) : div().w(12).flex_none())
-        .child(svg(`mods/te-files/${entry.dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(t.muted))
+        .child(entry.dir ? svg(`mods/instrument-files/chevron-${open ? "down" : "right"}.svg`).size(12).flex_none().text_color(t.dim) : div().w(12).flex_none())
+        .child(svg(`mods/instrument-files/${entry.dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(t.muted))
         .child(div().flex_1().min_w(0).truncate().child(entry.name))
         .when(Boolean(mark), el => el.child(div().text_size(11).text_color(mark === "A" ? t.ansi2 : mark === "D" || mark === "U" ? t.ansi1 : t.blocked).child(mark))));
       if (entry.dir && open) this.rows(path, depth + 1, out, t);
