@@ -11,9 +11,9 @@ The easy way: ask your agent to add `herdr.dev/layouts/jordan-sussman/herdr-inst
 By hand:
 
 1. Copy `layouts/`, `mods/`, `themes/` and `sounds/` into `~/.config/herdr-app/`.
-2. Merge the `layout:te` section of `keys.json` into your own `keys.json`.
+2. Merge the `layout:instrument` section of `keys.json` into your own `keys.json`.
 3. Add the fonts to `~/.config/herdr-app/fonts/`: IBM Plex Sans and IBM Plex Mono (the static TTFs from github.com/IBM/plex) and Doto (Google Fonts). Then set `"font": "IBM Plex Mono"` and `"ui_font": "IBM Plex Sans"` in `settings.json`.
-4. To get the sounds, add `"sounds": { "enabled": true, "done": "sounds/te-done.mp3", "blocked": "sounds/te-blocked.mp3" }` to `settings.json`.
+4. To get the sounds, add `"sounds": { "enabled": true, "done": "sounds/instrument-done.mp3", "blocked": "sounds/instrument-blocked.mp3" }` to `settings.json`.
 5. Restart Herdr and switch layouts with `ctrl-shift-l`.
 
 To build it from scratch, give your agent [RECIPE.md](RECIPE.md).

@@ -1,4 +1,4 @@
-// Based on Herdr's built-in sheet-tabs mod (Apache License 2.0), changed for the TE layout.
+// Based on Herdr's built-in sheet-tabs mod (Apache License 2.0), changed for the Instrument layout.
 import { View, div, svg } from "gpui-kit";
 import { Button, h_flex, Scrollbar, ScrollHandle } from "gpui-base";
 import { spaces, panes, checking, run, openOverlay, theme, window, shared, setShared, layout, settings } from "herdr";
@@ -186,7 +186,7 @@ export default class Tabs extends View {
       const squeeze = c.active && narrowTab;
       const lit = c.status === "working" || c.status === "blocked" || c.status === "done";
       const dot = c.status === "working"
-        ? svg("mods/te-side/reel.svg").size(12).flex_none().text_color(c.active ? t.accent_foreground : t.working).spin(1400)
+        ? svg("mods/instrument-side/reel.svg").size(12).flex_none().text_color(c.active ? t.accent_foreground : t.working).spin(1400)
         : div().size(8).flex_none().rounded_full()
           .when(c.active, el => el.bg(t.accent_foreground))
           .when(!c.active && lit, el => el.bg(t[c.status]))

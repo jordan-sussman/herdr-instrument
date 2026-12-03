@@ -1,10 +1,10 @@
-// Appearance and terminal colors for the TE layout, in one popup.
+// Appearance and terminal colors for the Instrument layout, in one popup.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import { appHome, layout, notify, readTextFile, shared, theme, writeTextFile } from "herdr";
 
-// The TE layout names its own light theme: te-light-ink has dark terminals, te-light light ones.
-const TERMINALS = { dark: "te-light-ink", match: "te-light" };
+// The Instrument layout names its own light theme: instrument-light-ink has dark terminals, instrument-light light ones.
+const TERMINALS = { dark: "instrument-light-ink", match: "instrument-light" };
 
 const settingsPath = () => `${appHome()}/settings.json`;
 
@@ -23,10 +23,10 @@ async function setAppearance(value) {
 
 // Edit only `theme` in the file: layout.set would also save the current clicks into it.
 async function setTerminals(value) {
-  const path = `${appHome()}/layouts/te.json`;
+  const path = `${appHome()}/layouts/instrument.json`;
   const text = await readTextFile(path);
   const l = JSON.parse(text);
-  l.theme = { light: TERMINALS[value], dark: "te-dark" };
+  l.theme = { light: TERMINALS[value], dark: "instrument-dark" };
   await writeTextFile(path, JSON.stringify(l, null, 2) + "\n", text);
 }
 
@@ -56,7 +56,7 @@ export default class Theme extends View {
   render() {
     const t = theme();
     const appearance = this.appearance;
-    const onTe = shared("layout") === "te";
+    const onInstrument = shared("layout") === "instrument";
     const terminals = layout()?.theme?.light === TERMINALS.match ? "match" : "dark";
     return v_flex().size_full().p(16).gap(16).text_color(t.foreground)
       .child(this.row(t, "APPEARANCE", this.segment(t, "appearance",
@@ -65,7 +65,7 @@ export default class Theme extends View {
           try { await setAppearance(value); this.appearance = value; cx.notify(); }
           catch (e) { notify({ title: "Couldn't change the appearance", body: String(e?.message ?? e), level: "error" }); }
         }))))
-      .child(onTe
+      .child(onInstrument
         ? this.row(t, "TERMINALS IN LIGHT MODE", this.segment(t, "terminals",
             [["dark", "Dark"], ["match", "Match theme"]], terminals,
             value => setTerminals(value).catch(e => notify({ title: "Couldn't change the terminal colors", body: String(e?.message ?? e), level: "error" }))))

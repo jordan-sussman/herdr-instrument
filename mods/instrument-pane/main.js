@@ -1,4 +1,4 @@
-// Based on Herdr's built-in sheet-pane mod (Apache License 2.0), changed for the TE layout.
+// Based on Herdr's built-in sheet-pane mod (Apache License 2.0), changed for the Instrument layout.
 import { View, div, svg, image } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { panes, props, run, theme, home } from "herdr";
@@ -64,7 +64,7 @@ export default class Pane extends View {
     const t = programInk(base, background ?? (modPane ? base.surface : base.background));
     // A program that sets no title leaves the terminal's address ("t16"): that isn't a name.
     const title = p.title && p.title !== p.terminal && !/^t\d+$/.test(p.title) ? p.title : null;
-    const name = modPane && !p.name ? (p.mod === "te-editor" ? "Editor" : p.title) : p.name || ((p.program?.agent || p.program?.shell) && p.program.name) || title || p.program?.name || "terminal";
+    const name = modPane && !p.name ? (p.mod === "instrument-editor" ? "Editor" : p.title) : p.name || ((p.program?.agent || p.program?.shell) && p.program.name) || title || p.program?.name || "terminal";
     const pic = icon(p.program, 14, p.focused ? t.foreground : t.dim);
     const st = p.status;
     return h_flex()
@@ -88,7 +88,7 @@ export default class Pane extends View {
         .child(svg("mods/pane/unzoom.svg").size(12))
         .child(`Zoomed · ${all.filter(o => o.tab === p.tab).length} panes`)))
       .child(div().flex_1().truncate().font_family("IBM Plex Mono").text_size(11).text_color(t.dim).child(modPane ? "" : "· " + (p.branch ? `${folder(p.cwd)} · ${p.branch}` : folder(p.cwd)).toUpperCase()))
-      .when(st === "working", el => el.child(svg("mods/te-side/reel.svg").size(12).flex_none().text_color(t.working).spin(1400)))
+      .when(st === "working", el => el.child(svg("mods/instrument-side/reel.svg").size(12).flex_none().text_color(t.working).spin(1400)))
       .when(st === "blocked", el => el.child(div().flex_none().px(6).h(18).flex().items_center().rounded(5).bg(t.blocked + "26").text_size(10.5).font_semibold().text_color(t.blocked).child("Needs you")))
       .when(st === "done", el => el.child(div().size(8).flex_none().rounded_full().bg(t.done)))
       .when(this.hovered, el => el

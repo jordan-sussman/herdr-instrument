@@ -1,4 +1,4 @@
-// Based on Herdr's built-in changes mod (Apache License 2.0), changed for the TE layout.
+// Based on Herdr's built-in changes mod (Apache License 2.0), changed for the Instrument layout.
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, v_virtual_list } from "gpui-base";
 import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, props, run, setShared, shared } from "herdr";
@@ -6,21 +6,21 @@ import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, setting
 // The panels share data in one VM, but their host tasks belong to separate copies.
 const scans = globalThis[Symbol.for("herdr.repoStatus.v2")] ??= new Map();
 
-// Opens a file in this tab's TE editor, splitting one off the focused pane when the tab has none.
+// Opens a file in this tab's Instrument editor, splitting one off the focused pane when the tab has none.
 // shortcut: tracks one editor per tab; an editor the person split off by hand is not reused.
 function openInEditor(file, line, on) {
   const tab = spaces().find(s => s.active)?.tabs.find(t => t.active)?.id;
-  const editors = shared("te-editor.tabs") ?? {};
+  const editors = shared("instrument-editor.tabs") ?? {};
   const id = editors[tab];
-  if (id && panes().some(p => p.tab === tab && p.mod === "te-editor")) {
-    setShared(`te-editor.open:${id}`, { file, line, on, n: Date.now() });
+  if (id && panes().some(p => p.tab === tab && p.mod === "instrument-editor")) {
+    setShared(`instrument-editor.open:${id}`, { file, line, on, n: Date.now() });
     return;
   }
   const fresh = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const live = new Set(spaces().flatMap(s => s.tabs.map(t => t.id)));
   const kept = Object.fromEntries(Object.entries(editors).filter(([t]) => live.has(t)));
-  setShared("te-editor.tabs", { ...kept, [tab]: fresh });
-  run("pane.split", { direction: "right", mod: "te-editor", props: { id: fresh, file, line, on } });
+  setShared("instrument-editor.tabs", { ...kept, [tab]: fresh });
+  run("pane.split", { direction: "right", mod: "instrument-editor", props: { id: fresh, file, line, on } });
 }
 
 async function repoStatus(root, on, { after, visiting, urgent, allowInactive }, cx, current) {
@@ -68,9 +68,9 @@ function location() {
   const space = spaces().find((s) => s.active), f = focused();
   const pane = f?.pane ? panes().find(p => p.pane === f.pane) : null;
   const on = f?.pane === null ? (f.terminal?.includes("/") ? f.terminal.split("/")[0] : null) : space?.machine ?? null;
-  // A focused TE editor has no folder of its own: use the folder of the file it has open.
+  // A focused Instrument editor has no folder of its own: use the folder of the file it has open.
   if (pane && pane.terminal === null) {
-    const open = pane.mod === "te-editor" ? shared("te-editor.file") : null;
+    const open = pane.mod === "instrument-editor" ? shared("instrument-editor.file") : null;
     return open?.file ? { cwd: open.file.slice(0, open.file.lastIndexOf("/")), on: open.on ?? on } : { cwd: space?.folder, on };
   }
   return { cwd: pane?.cwd || f?.cwd || space?.folder, on };
@@ -319,8 +319,8 @@ export default class Changes extends View {
   }
 
   render(cx) {
-    // Big repos (over 4096 folders) get no folder watch, only a 10 s poll: a TE editor save asks for a scan now.
-    const saved = shared("te-editor.saved");
+    // Big repos (over 4096 folders) get no folder watch, only a 10 s poll: a Instrument editor save asks for a scan now.
+    const saved = shared("instrument-editor.saved");
     const poked = saved !== undefined && saved !== this.lastSaved;
     this.lastSaved = saved;
     if (key() !== this.context?.key) this.refresh(cx);

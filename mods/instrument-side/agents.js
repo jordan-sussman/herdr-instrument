@@ -62,7 +62,7 @@ export const RAIL_ROW = 52;
 
 export function mark(t, status, compact = false) {
   const slot = h_flex().w(14).flex_none().items_center().justify_end(); // Flush right: status marks end 16 px from the sidebar edge, like the other icons.
-  if (status === "working") return slot.child(svg("mods/te-side/reel.svg").size(12).text_color(t.working).spin(1400));
+  if (status === "working") return slot.child(svg("mods/instrument-side/reel.svg").size(12).text_color(t.working).spin(1400));
   const lamp = div().size(8).rounded_full();
   if (status === "blocked") {
     const light = slot.child(lamp.bg(t.blocked));

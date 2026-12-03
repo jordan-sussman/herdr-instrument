@@ -61,7 +61,7 @@ async function both(a, b) {
   return done.map((d) => d.value);
 }
 
-// The saved color names stay ansi tokens, so spaces keep their pick; TE draws each one from its own set.
+// The saved color names stay ansi tokens, so spaces keep their pick; Instrument draws each one from its own set.
 export const PALETTE = [
   ["ansi6", "Orange"], ["ansi3", "Yellow"], ["ansi2", "Green"],
   ["ansi4", "Blue"], ["ansi5", "Gray"], ["ansi1", "Ink"],
@@ -381,7 +381,7 @@ export class SpaceList {
   }
 
   menu(w) {
-    openOverlay({ mod: "te-side", kind: "popup", width: 216, height: 260, props: { menu: "space", space: w.id } });
+    openOverlay({ mod: "instrument-side", kind: "popup", width: 216, height: 260, props: { menu: "space", space: w.id } });
   }
 
   // Drops the dragged space on the last row it passed over, so letting go
@@ -434,7 +434,7 @@ export class SpaceList {
     // Simulate the batch so later indexes include earlier moves. An attempted
     // write can lose a sync conflict: allow the echo to settle before retrying.
     const top = out.filter(r => !r.tree).map(r => r.w.id);
-    if (JSON.stringify(top) !== JSON.stringify(shared("te-side.mains"))) setShared("te-side.mains", top);
+    if (JSON.stringify(top) !== JSON.stringify(shared("instrument-side.mains"))) setShared("instrument-side.mains", top);
     const order = sp.map(w => w.id);
     const target = out.map(r => r.w.id);
     const key = JSON.stringify([order, target, ms]);
@@ -539,8 +539,8 @@ export class SpaceList {
   // and master/main go: nearly every space is on one. When the row is full, it
   // and the name both start from their text's width and give way in proportion.
   keycap(w, t) {
-    const n = (shared("te-side.mains") ?? []).indexOf(w.id) + 1;
-    const k = n > 0 && keys().find(k => k.action === `te-side.space${n}`);
+    const n = (shared("instrument-side.mains") ?? []).indexOf(w.id) + 1;
+    const k = n > 0 && keys().find(k => k.action === `instrument-side.space${n}`);
     if (!k) return div();
     // Two rounded layers, not a thick bottom border: uneven border widths make lumpy corners.
     return div().flex_none().h(20).p(1).pb(3).rounded(6).bg(t.border)

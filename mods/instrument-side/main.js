@@ -1,4 +1,4 @@
-// Based on Herdr's built-in sheet-side mod (Apache License 2.0), changed for the TE layout.
+// Based on Herdr's built-in sheet-side mod (Apache License 2.0), changed for the Instrument layout.
 import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { agents, appHome, checking, keys, layout, nextCommand, notify, openOverlay, playSound, props, readTextFile, run, settings, shared, spaces, theme, updates, window, writeTextFile } from "herdr";
@@ -28,11 +28,11 @@ export default class SheetSide extends View {
     const options = props();
     if (options?.menu) { this.menu = new SidebarMenu(options, cx); return; }
     this.part = options?.part ?? "spaces";
-    // ctrl-1…9 in layout:te count main spaces only; worktree spaces have no number.
+    // ctrl-1…9 in layout:instrument count main spaces only; worktree spaces have no number.
     cx.spawn(async () => {
       for (;;) {
         const n = /^space(\d)$/.exec(await nextCommand())?.[1];
-        const id = n && shared("te-side.mains")?.[n - 1];
+        const id = n && shared("instrument-side.mains")?.[n - 1];
         if (id) run("space.select", { id });
       }
     });
@@ -65,7 +65,7 @@ export default class SheetSide extends View {
     const states = new Set(agents().map(a => a.status));
     if (states.has("blocked")) return div().size(10).rounded_full().bg(t.accent_foreground)
       .loop("width", { from: 6, to: 14, period: 800 }).loop("height", { from: 6, to: 14, period: 800 });
-    if (states.has("working")) return svg("mods/te-side/orbit.svg").size(22).text_color(t.accent_foreground).spin(1400);
+    if (states.has("working")) return svg("mods/instrument-side/orbit.svg").size(22).text_color(t.accent_foreground).spin(1400);
     return div().size(10).rounded_full().bg(states.has("done") ? t.done : t.accent_foreground);
   }
 
@@ -163,23 +163,23 @@ export default class SheetSide extends View {
   footer(t, narrow) {
     const machine = spaces().find(s => s.active)?.machine ?? null;
     const label = machine ?? "This computer";
-    const openMachines = () => openOverlay({ mod: "te-side", kind: "popup", width: 220, height: 320,
+    const openMachines = () => openOverlay({ mod: "instrument-side", kind: "popup", width: 220, height: 320,
       props: { menu: "machines" } });
     const settingsButton = this.button(t, "sheet-settings", "settings", "Settings", () => run("app.settings"))
       .relative().when(Boolean(updates().app.ready), el => el.child(div().absolute().top(3).right(3).size(5).rounded_full().bg(t.accent)));
-    const themeButton = h_flex().id("te-theme").size(26).flex_none().items_center().justify_center().rounded(7)
+    const themeButton = h_flex().id("instrument-theme").size(26).flex_none().items_center().justify_center().rounded(7)
       .text_color(t.dim).hover(s => s.bg(t.hover).text_color(t.foreground)).cursor_pointer().tooltip("Theme")
-      .cursor_pointer().on_click(() => openOverlay({ mod: "te-theme", kind: "popup", width: 280, height: 184 }))
-      .child(svg("mods/te-side/contrast.svg").size(15).flex_none());
+      .cursor_pointer().on_click(() => openOverlay({ mod: "instrument-theme", kind: "popup", width: 280, height: 184 }))
+      .child(svg("mods/instrument-side/contrast.svg").size(15).flex_none());
     const on = settings().sounds?.enabled !== false;
-    const soundButton = h_flex().id("te-sound").size(26).flex_none().items_center().justify_center().rounded(7)
+    const soundButton = h_flex().id("instrument-sound").size(26).flex_none().items_center().justify_center().rounded(7)
       .text_color(on ? t.dim : t.muted).hover(s => s.bg(t.hover).text_color(t.foreground)).cursor_pointer()
       .tooltip(on ? "Mute alert sounds" : "Turn alert sounds on").accessibility_label(on ? "Mute alert sounds" : "Turn alert sounds on")
       .on_click((_e, cx) => cx.spawn(async cx => {
         try { await setSounds(!on); cx.notify(); }
         catch (e) { notify({ title: "Couldn't change alert sounds", body: String(e?.message ?? e), level: "error" }); }
       }))
-      .child(svg(`mods/te-side/sound-${on ? "on" : "off"}.svg`).size(15).flex_none());
+      .child(svg(`mods/instrument-side/sound-${on ? "on" : "off"}.svg`).size(15).flex_none());
     if (narrow) return h_flex().size_full().items_center().justify_center()
       .child(soundButton.w(22)).child(themeButton.w(22)).child(settingsButton.w(22));
 

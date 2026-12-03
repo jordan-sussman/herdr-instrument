@@ -2,7 +2,7 @@ import { View, div } from "gpui-kit";
 import { v_flex } from "gpui-base";
 import { theme } from "herdr";
 
-// The sheet when no space is open. te-tabs shows it in place of the tab block, because a block
+// The sheet when no space is open. instrument-tabs shows it in place of the tab block, because a block
 // can't round its corners and a rounded parent would switch off the pane corners.
 export default class Empty extends View {
   render() {
