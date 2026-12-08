@@ -1,6 +1,6 @@
 # Instrument
 
-Herdr, redesigned like a piece of Teenage Engineering hardware. Calm and minimal, with warm greys, orange accents and clean type, in light or dark. Tape reels spin while agents work, status lights show the rest, and a speaker vent glows and chimes when one finishes or needs you. Files, search, Git and a code editor are built in.
+A redesign of Herdr styled like a piece of Teenage Engineering hardware, with tape reels that spin while your agents work, status lights for everything else, and a speaker vent that glows and chimes when one finishes or needs you. It introduces a new look, animations, optional sound effects, and themes, with a file explorer, search, git, and a code editor built in.
 
 ![Instrument](preview.png)
 
@@ -11,7 +11,7 @@ Left to right: a 268 px sidebar, then the work area (a 46 px tab row over the sh
 **Sidebar** (surface `#eeece7`, rounded 12 px on the right):
 
 - **Top row, 46 px.** On macOS, the window buttons sit at the left, **HERDR** sits centered in Doto Bold at 20 px, and the fold button is at the right (16 px from the edge). In full screen or on other systems, a search field takes the row, and HERDR moves down next to the icon at 26 px.
-- **Icon row, 48 px.** A 28 px orange (`#ff5a14`) circle with a dark dot (the dial). Next to it is the vent: 7 rows of 4 px round holes with 3 px gaps, in the border color `#cfccc4`. The vent fills the row, uses only whole holes and keeps equal space on both sides (about 19 px).
+- **Icon row, 48 px.** A 28 px orange (`#ff5a14`) circle with a dark dot (the dial), which follows the most urgent state. Next to it is the vent: 7 rows of 4 px round holes with 3 px gaps, in the border color `#cfccc4`. The vent fills the row, uses only whole holes and keeps equal space on both sides (about 19 px).
 - **SPACES**, an 11 px IBM Plex Mono label with a + button. Each space is a row with a 9 px rounded-square color mark (orange, yellow `#f2b300`, green, blue `#2c5cff`, grey or ink), the name, the git branch, and a keycap with its shortcut (⌃1, ⌃2…). The keycap is a 20 px two-layer cap: the border color behind, a white face on top, in Plex Mono 10.5 px.
 - **AGENTS**, with a count and a sort button. When sorted by status, the agents group under "Needs you", "Working", "Done" and "Idle" (idle folds away). Each row has the agent's icon, its space and tab, its age in Plex Mono, and its status mark at the right edge.
 - **Foot, 32 px**, behind a hairline: the machine picker ("This computer") on the left. On the right are sound, theme and settings buttons.

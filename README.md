@@ -1,18 +1,31 @@
 # Instrument
 
-A Teenage Engineering inspired layout for the [Herdr](https://herdr.dev) desktop app.
+<b>Give your agents an instrument.</b><br>Instrument is a redesign of [Herdr](https://herdr.dev), styled like a piece of hardware, with tape reels and status lights that show what your agents are doing.
 
 ![Instrument](preview.png)
 
 ## Highlights
 
-- A complete redesign for Herdr: layout, themes, type, animations and sounds
+- A redesign of Herdr: layout, themes, fonts, animations and sounds
+- A dial up top that shows the most urgent thing your agents are doing
+- Tape reels that spin while agents work, and status lights for everything else
+- A speaker vent that glows when an agent finishes or needs you
+- A chime when an agent finishes or needs you, with a mute button
 - Light and dark themes, plus a light theme with dark terminals, switched from the sidebar
-- Tape reels that spin while agents work, including a large one up top, and status lights for everything else
-- A speaker vent that glows and chimes when an agent finishes or needs you, with a mute button
-- Built-in file explorer, search, Git and a code editor
+- Built-in file explorer, search, git and a code editor
 - Space keycaps with `⌃1`–`⌃9` shortcuts
 - A sidebar that folds to a narrow rail with `⌘B`
+
+## The dial
+
+The dial is the orange circle next to the vent. It follows the most urgent thing your agents are doing.
+
+| State | What the dial does |
+|---|---|
+| **Pulsing** | An agent needs you |
+| **Spinning** | An agent is working |
+| **Blue dot** | An agent is done |
+| **Still** | All agents are idle |
 
 ## Install
 
@@ -28,7 +41,7 @@ By hand:
 
 To build it from scratch, give your agent [RECIPE.md](RECIPE.md).
 
-Instrument is a fan project. It is not affiliated with or endorsed by Teenage Engineering.
+The look borrows from Teenage Engineering hardware. Instrument is a fan project and is not affiliated with or endorsed by Teenage Engineering.
 
 ## License
 
